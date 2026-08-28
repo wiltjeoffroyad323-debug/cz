@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="AFoCDM7l4pTTRYK1rzG5dS">
+<head data-page-node-id="hKEK9DASgkF4SxMiXC5DDg">
+<meta charset="UTF-8" data-page-node-id="wihNNED37MQ2kFhEGcRopI">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="j6oQdnIlTBWnOjVJvgFSkf">
+<title>橙子opc | 用AI，帮普通人放大10倍个人价值</title>
+<meta name="description" content="我叫橙子，准大二日语专业。我做的事很简单：把复杂的AI工具，拆解成你能直接用的提示词、Skill和增长方案。" data-page-node-id="fIQoBgiP7qg9I7fWFhkgUJ">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="JDNW9SLoRABUvylpgoVGF3">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="ASjUJLDAFmWDGjibvz6L3K">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" data-page-node-id="P4dkJ5i48HvYjqfS1Agxqe">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --orange-light: #FFB997;
+  --orange-deep: #FF8C5A;
+  --mint-light: #7DD3C0;
+  --mint-deep: #2D9C8B;
+  --cream: #FFF9F3;
+  --warm-gray: #6B5B4F;
+  --macaron-pink: #FFC6C6;
+  --macaron-purple: #C6B6FF;
+  --macaron-yellow: #FFE7A8;
+  --text-dark: #3A2E25;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans SC', 'Space Grotesk', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.max-w { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== 装饰元素 ===== */
+.deco-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-shape {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes float-y-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal { opacity: 0; }
+.reveal.in { animation: fade-up 0.7s ease forwards; }
+
+/* ===== 首屏 ===== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0 60px;
+  background: linear-gradient(160deg, #FFB99718 0%, #FFF9F3 40%, #7DD3C012 100%);
+  overflow: hidden;
+}
+
+#hero .blob-1 { width: 380px; height: 380px; background: var(--orange-light); top: -60px; right: -80px; animation: float-y 6s ease-in-out infinite; }
+#hero .blob-2 { width: 280px; height: 280px; background: var(--mint-light); bottom: 40px; left: -60px; animation: float-y 8s ease-in-out infinite; }
+#hero .blob-3 { width: 200px; height: 200px; background: var(--macaron-pink); top: 50%; right: 30%; animation: float-y-slow 7s ease-in-out infinite; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tag-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #FFB99766;
+  color: var(--orange-deep);
+}
+
+.tag.mint { border-color: #7DD3C066; color: var(--mint-deep); }
+.tag.purple { border-color: #C6B6FF66; color: #7B6BC4; }
+
+.hero-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(120deg, var(--orange-deep), var(--orange-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--warm-gray);
+  margin-bottom: 32px;
+  max-width: 480px;
+  line-height: 1.85;
+}
+
+.hero-sub b { color: var(--text-dark); font-weight: 700; }
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.cta-btn.primary {
+  background: var(--orange-deep);
+  color: white;
+  box-shadow: 0 4px 20px #FF8C5A44;
+}
+
+.cta-btn.primary:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 28px #FF8C5A66;
+}
+
+.cta-btn.ghost {
+  background: white;
+  color: var(--mint-deep);
+  border: 2px solid var(--mint-light);
+}
+
+.cta-btn.ghost:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: #7DD3C015;
+}
+
+.hero-scroll-hint {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--warm-gray);
+  opacity: 0.7;
+}
+
+.hero-scroll-hint .arrow {
+  display: inline-block;
+  animation: float-y 2s ease-in-out infinite;
+}
+
+/* 首屏右侧浮动数据卡 */
+.hero-right {
+  position: relative;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange-light), var(--macaron-yellow));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  font-weight: 900;
+  color: white;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 32px #FFB99744;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  border: 1px solid #0000000d;
+  z-index: 3;
+}
+
+.float-card .num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.float-card .num.orange { color: var(--orange-deep); }
+.float-card .num.mint { color: var(--mint-deep); }
+.float-card .label { font-size: 12px; color: var(--warm-gray); }
+
+.float-card.fc1 { top: 20px; left: 0; animation: float-y 4s ease-in-out infinite; }
+.float-card.fc2 { top: 40px; right: -10px; animation: float-y 5s ease-in-out infinite; animation-delay: 0.5s; }
+.float-card.fc3 { bottom: 30px; left: 20px; animation: float-y 4.5s ease-in-out infinite; animation-delay: 1s; }
+
+/* ===== Section 通用 ===== */
+section { position: relative; padding: 80px 0; overflow: hidden; }
+
+.section-title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.section-sub {
+  text-align: center;
+  font-size: 15px;
+  color: var(--warm-gray);
+  margin-bottom: 48px;
+}
+
+/* ===== 价值区 ===== */
+#value {
+  background: white;
+}
+
+.value-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.value-layer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: var(--cream);
+  border: 1px solid #0000000a;
+  transition: all 0.3s ease;
+}
+
+.value-layer:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  border-color: var(--orange-light);
+}
+
+.value-layer .icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.value-layer .icon.i1 { background: #FFB99733; }
+.value-layer .icon.i2 { background: #7DD3C033; }
+.value-layer .icon.i3 { background: #C6B6FF33; }
+
+.value-layer .pain {
+  font-size: 14px;
+  color: var(--warm-gray);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.value-layer .solution {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.value-layer .solution .arrow {
+  color: var(--orange-deep);
+  font-weight: 900;
+}
+
+.value-layer .solution .tag-inline {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.value-layer .solution .tag-inline.main { background: var(--orange-light); color: white; }
+.value-layer .solution .tag-inline.extra { background: var(--macaron-yellow); color: var(--text-dark); }
+
+/* ===== 成果区 ===== */
+#proof {
+  background: linear-gradient(180deg, #FFF9F3, #FFB99708);
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.proof-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  border: 1px solid #0000000a;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.proof-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  border-color: var(--orange-light);
+}
+
+.proof-card .big-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.proof-card .big-num.orange { color: var(--orange-deep); }
+.proof-card .big-num.mint { color: var(--mint-deep); }
+.proof-card .big-num.purple { color: #7B6BC4; }
+.proof-card .big-num.gray { color: var(--warm-gray); }
+
+.proof-card .desc {
+  font-size: 14px;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.proof-card .note {
+  font-size: 12px;
+  color: var(--warm-gray);
+  opacity: 0.8;
+}
+
+.proof-card .proof-link {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--mint-deep);
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--mint-light);
+  transition: border-color 0.3s;
+}
+
+.proof-card .proof-link:hover {
+  border-color: var(--mint-deep);
+}
+
+.proof-mid-cta {
+  text-align: center;
+  margin-top: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.proof-mid-cta p {
+  font-size: 15px;
+  color: var(--warm-gray);
+  margin-bottom: 16px;
+}
+
+/* ===== 信任区 ===== */
+#trust {
+  background: white;
+}
+
+.trust-bar {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.trust-item {
+  text-align: center;
+}
+
+.trust-item .trust-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--orange-deep);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.trust-item .trust-label {
+  font-size: 13px;
+  color: var(--warm-gray);
+}
+
+.circle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.circle-card {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid #0000000a;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.circle-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.circle-card .circle-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+
+.circle-card .circle-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.circle-card .circle-desc {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.5;
+}
+
+/* ===== 服务清单区 ===== */
+#services {
+  background: linear-gradient(180deg, #7DD3C008, #FFF9F3);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid #0000000a;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+}
+
+.service-card.main {
+  border: 2px solid var(--orange-light);
+  background: #FFB9970a;
+}
+
+.service-card .svc-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.service-card .svc-badge.main {
+  background: var(--orange-deep);
+  color: white;
+}
+
+.service-card .svc-badge.extra {
+  background: var(--macaron-yellow);
+  color: var(--text-dark);
+}
+
+.service-card .svc-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.service-card .svc-desc {
+  font-size: 14px;
+  color: var(--warm-gray);
+  line-height: 1.75;
+}
+
+.service-card .svc-desc b {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* ===== CTA 区 ===== */
+#cta {
+  background: linear-gradient(160deg, #FFB99722, #7DD3C022);
+  text-align: center;
+}
+
+.cta-box {
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-box h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 900;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.cta-box .cta-list {
+  text-align: left;
+  margin: 24px 0 32px;
+  padding: 24px 28px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #0000000a;
+}
+
+.cta-box .cta-list li {
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  padding-left: 24px;
+  position: relative;
+}
+
+.cta-box .cta-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-deep);
+}
+
+.cta-box .cta-list li:last-child { margin-bottom: 0; }
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.cta-retention {
+  font-size: 14px;
+  color: var(--warm-gray);
+  margin-top: 24px;
+}
+
+.cta-retention a {
+  color: var(--mint-deep);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid var(--mint-light);
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--text-dark);
+  padding: 32px 0;
+  text-align: center;
+}
+
+footer p {
+  font-size: 13px;
+  color: #FFF9F399;
+  margin-bottom: 4px;
+}
+
+footer p:last-child { margin-bottom: 0; opacity: 0.6; }
+
+/* ===== 弹窗 ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(58,46,37,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal-box {
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  max-width: 360px;
+  position: relative;
+  animation: fade-up 0.4s ease;
+}
+
+.modal-box .modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream);
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--warm-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.modal-box .modal-sub {
+  font-size: 14px;
+  color: var(--warm-gray);
+  margin-bottom: 24px;
+}
+
+.modal-box .qr-placeholder {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  background: var(--cream);
+  border: 2px dashed var(--orange-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-box .qr-placeholder .qr-icon {
+  font-size: 40px;
+  opacity: 0.4;
+}
+
+.modal-box .qr-placeholder p {
+  font-size: 13px;
+  color: var(--warm-gray);
+}
+
+.modal-box .modal-id {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-top: 8px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-right { height: 320px; }
+  .avatar-circle { width: 140px; height: 140px; font-size: 52px; }
+  .float-card { padding: 10px 14px; }
+  .float-card .num { font-size: 24px; }
+  .float-card.fc1 { left: -10px; }
+  .float-card.fc2 { right: -10px; }
+  .float-card.fc3 { left: 0; }
+  .value-layer { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .cta-actions { flex-direction: column; }
+  .cta-btn { width: 100%; justify-content: center; }
+  section { padding: 60px 0; }
+}
+</style>
+</head>
+<body data-page-node-id="lKZupkL9ESo6T4sjgsxP55">
+
+<!-- ===== 首屏 Hero ===== -->
+<section id="hero" data-page-node-id="aYhPYcqGXlobPyyJkllp4M">
+  <div class="deco-blob blob-1" data-page-node-id="relnkX9kUFDONgYabEykWR"></div>
+  <div class="deco-blob blob-2" data-page-node-id="bzUTf0NFFfLEqB5r5ma9Xm"></div>
+  <div class="deco-blob blob-3" data-page-node-id="R0hlh2VBItGRVu4iOuHzec"></div>
+  <div class="max-w" data-page-node-id="1iGXzhrrmZ17b2d3SThY5F">
+    <div class="hero-grid" data-page-node-id="XVGFwksErxUHKnmM3usJwj">
+      <div class="hero-left" data-page-node-id="rqYg4DULO1VsQeFy1ndWhw">
+        <div class="tag-bar" data-page-node-id="oGw9Gbz03eoyde3wM1h7u7">
+          <span class="tag" data-page-node-id="exPrIZTf8t1EzE98064VXo">#破界青年OPC</span>
+          <span class="tag mint" data-page-node-id="F9N7wOlF7ycKYLZJOpRqO7">#AI实践者</span>
+          <span class="tag purple" data-page-node-id="hpu01nFZxoMeoxRv1gHAHl">#内容创作成长者</span>
+        </div>
+        <h1 class="hero-title" data-page-node-id="1RRgtEovwLZqOvZP0h0Gg4">
+          用 <span class="highlight" data-page-node-id="uEp2werO7LWI87BEX36uoz">AI</span>，<br data-page-node-id="XLo0cPWu7dRUN1Qjw0DVyH">
+          帮普通人放大 10 倍个人价值
+        </h1>
+        <p class="hero-sub" data-page-node-id="w8vDk9udd5f7ez41FZzzD7">
+          我叫橙子，准大二日语专业，INFJ。<br data-page-node-id="PBEmrTy12f6ctKUiKtTPHL">
+          我做的事很简单：把复杂的 AI 工具，拆解成你能直接用的提示词、Skill 和增长方案。<br data-page-node-id="aybYvurdjRSxJFZlTIGUXt">
+          已经帮 <b data-page-node-id="lojFRULAEqJUHg0MsajfOZ">30+ 人</b>生成可用个人海报，参与新岛 AI 推广，我队共裂变 <b data-page-node-id="9hiLzeWEVCNaGiRU0SdCa4">321 人</b>，其中我贡献了 <b>36 人</b>。
+        </p>
+        <button class="cta-btn primary" onclick="openModal('wechat')" data-page-node-id="WOdKhe8TXm1CLNBNe2XDHD">
+           找橙子帮你做事
+        </button>
+        <p class="hero-scroll-hint" data-page-node-id="B5MXI7gbYxPbVkNjvYR6y1">向下滑动，看看我具体能帮你什么 <span class="arrow" data-page-node-id="1LVi2A74q9NXTaHBoJCF1o">↓</span></p>
+      </div>
+      <div class="hero-right" data-page-node-id="xNG797njIvUKMbrboWfG4D">
+        <div class="avatar-circle" data-page-node-id="SuBjI3RXW8bx3kf4Nz5zC5">橙</div>
+        <div class="float-card fc1" data-page-node-id="1UgCDOjsLf1LXeBWTkvoDZ">
+          <div class="num orange" data-page-node-id="Ta2nVfSyrDGlBGi6idBSp2">30+</div>
+          <div class="label" data-page-node-id="tqRXqfvL21QrWGZAenGlAB">人用我的提示词做出了精美海报</div>
+        </div>
+        <div class="float-card fc2" data-page-node-id="8N6BntuITon0V6QMTg7b8Y">
+          <div class="num mint" data-page-node-id="QklHF5fGWpXcT7e8hO7PMx">321</div>
+          <div class="label" data-page-node-id="bR2u3GLVyFGJcimFjcGUlj">人裂变团队</div>
+        </div>
+        <div class="float-card fc3" data-page-node-id="UcIwhT9HjojGZwxCzdlXJ2">
+          <div class="num orange" data-page-node-id="S5APmJqhKvR381TuRHbpUE">5</div>
+          <div class="label" data-page-node-id="pPsZzVxyH7ZJuLBvYZnHN8">人建立了复盘系统</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 价值区 ===== -->
+<section id="value" data-page-node-id="e39TOjbZX3IXoKgzXZacEI">
+  <div class="max-w" data-page-node-id="jxfMPz500ctupum3llxo0D">
+    <h2 class="section-title reveal" data-page-node-id="dRPAizNYh8LkTDDCGXsTOR">你不缺 AI 工具，你缺的是"有人帮你跑通"</h2>
+    <p class="section-sub reveal" data-page-node-id="4Ch2zqTVeBkbbGisKB5jwd">下面这三件事，是我已经被验证过能帮你搞定的</p>
+    <div class="value-layers" data-page-node-id="1gB7i2vdB5M3tW96CUYZwq">
+      <div class="value-layer reveal" data-page-node-id="OiNGbD3R1ThGNaHvI5tgGn">
+        <div class="icon i1" data-page-node-id="HgYE0n7nOa0sLTByWtCs49">💡</div>
+        <div data-page-node-id="5usjQ8U2AW9Zu0OLTLYZwU">
+          <p class="pain" data-page-node-id="xoE2rK4WSFKxjusHP7ppmv">你说"我想试试 AI 但不知道怎么写提示词"</p>
+          <p class="solution" data-page-node-id="17u9RwxeBx4WcYh7pzWPrk">
+            <span class="arrow" data-page-node-id="do1nMOPCelOXrHJQ1pJfBr">→</span> 我帮你定制能直接跑的 Prompt / Skill / 智能体<br data-page-node-id="xbcR3FJPvhaMQ0OjCUAwPB">
+            <span style="font-size:14px;color:var(--warm-gray);font-weight:400;" data-page-node-id="4s7CcG9k6wjAOY3sQtKtAd">你拿过去就能用，不用自己研究半天。30+ 人已经用我的提示词出了成果。</span>
+            <span class="tag-inline main" data-page-node-id="7QUee9YCESec7DVo1bobpI">主打</span>
+          </p>
+        </div>
+      </div>
+      <div class="value-layer reveal" data-page-node-id="ITCGbyGCDlxYQAlEqa9Tgc">
+        <div class="icon i2" data-page-node-id="XUTSzOEtnkPlPYUsJ26MRS">🔄</div>
+        <div data-page-node-id="MxpMaqKlqKcPTu2Gi9dURK">
+          <p class="pain" data-page-node-id="6u74asye1muEwD4YlR6u8m">你说"我知道复盘重要但坚持不下来"</p>
+          <p class="solution" data-page-node-id="pdfSYRWlZGOfpuxkX21mPh">
+            <span class="arrow" data-page-node-id="4wVehPvNxfHcajQPOIlyQD">→</span> 我用「复利复盘 Skill」帮你搭一套复盘系统<br data-page-node-id="WsV5sWXifAHFTVTwfK9BKB">
+            <span style="font-size:14px;color:var(--warm-gray);font-weight:400;" data-page-node-id="XIXtVbNW9R49VM4iHXEGDJ">已经帮 5 个人从"偶尔想想"变成"定期复盘"。</span>
+            <span class="tag-inline main" data-page-node-id="x6V5z1o5mJDXwvqDg4CQYB">主打</span>
+          </p>
+        </div>
+      </div>
+      <div class="value-layer reveal" data-page-node-id="piRGAD1ryAdXMgMLQ7oDG3">
+        <div class="icon i3" data-page-node-id="VQCvG0AyjZv98hbp1bAGcx">🎯</div>
+        <div data-page-node-id="bd23DzqTHkcSmIWqi6yxp4">
+          <p class="pain" data-page-node-id="YHUlkmhd3ysAYXYcbNL1oC">你说"我有内容要做 / 有活动要推"</p>
+          <p class="solution" data-page-node-id="duVzy56NIN7RUqkV2WE8HD">
+            <span class="arrow" data-page-node-id="WyBI9qxyU3AlPIHVvLDGG4">→</span> 从 PPT 精修到视频剪辑，从社群运营到资源链接<br data-page-node-id="lJrKCiwuIrNZIWqznvpfhu">
+            <span style="font-size:14px;color:var(--warm-gray);font-weight:400;" data-page-node-id="Je0HZUBs9A1o0YOq75dbl3">你出需求，我出方案和执行。</span>
+            <span class="tag-inline main" data-page-node-id="eDhFXbLNgKsaFWWassjOfJ">主打</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 成果区 ===== -->
+<section id="proof" data-page-node-id="mhO1pZFYxBHEpE0yUL6Rt3">
+  <div class="deco-blob" style="width:300px;height:300px;background:var(--macaron-purple);top:10%;right:-80px;animation:float-y 9s ease-in-out infinite;" data-page-node-id="NutjCduapoXqXDXfyBYPfB"></div>
+  <div class="max-w" data-page-node-id="jArInW1EFur5EbKUE932nJ">
+    <h2 class="section-title reveal" data-page-node-id="B454uY87Qgx9DWt4FMw35J">不是我说的，是跑出来的数据</h2>
+    <p class="section-sub reveal" data-page-node-id="zIoCAEpzB1Dvq5eOP4QCCB">每一项成果都有文档或案例可查</p>
+    <div class="proof-grid" data-page-node-id="YNEUe3DDRohrz8iwnJh7kT">
+      <div class="proof-card reveal" data-page-node-id="y4PEVQ5ZDOGEPlB3sBXk6Q">
+        <div class="big-num orange" data-target="30" data-suffix="+" data-page-node-id="Iau9LCZ1uQ2Em2tRwEckB3">0</div>
+        <p class="desc" data-page-node-id="WKy30yBCFo1mEYxdrtiJxz">用过我的「个人海报生成提示词」，生成能直接用的个人海报</p>
+        <a href="https://tcnn78hhxsok.feishu.cn/docx/HcXqdVqd6oke5lxk8i6cOjUynrf?from=from_copylink" target="_blank" class="proof-link" data-page-node-id="ensoycEIeeGJeFdMC8v2a1">查看提示词文档 →</a>
+      </div>
+      <div class="proof-card reveal" data-page-node-id="McRyP3sNqIVoUX0cG5oRFl">
+        <div class="big-num mint" data-target="321" data-page-node-id="gSBuKoMkNvZNtCYGS2r0oj">0</div>
+        <p class="desc" data-page-node-id="NcNKFOg4h9CxXhJty0JW2n">参与新岛 AI 推广，我队共裂变 321 人<br data-page-node-id="4ASAEoBbrcVZtOzdyjNCNZ">其中我贡献了 36 人</p>
+        <p class="note" data-page-node-id="hjCQRifUBmY1UmcNqlXpL1">新岛 AI 推广实战</p>
+      </div>
+      <div class="proof-card reveal" data-page-node-id="AWkkb0t7O6aoGuQra5T2Zx">
+        <div class="big-num purple" data-target="5" data-page-node-id="H8W67nYFeU3o0EMRP9aXaA">0</div>
+        <p class="desc" data-page-node-id="eBQotT3FdZE73uXBXT6goR">用「复利复盘 Skill」建立了持续复盘系统<br data-page-node-id="uAPPQPRnL6ANWHHDYlFiVk">从"想起来才做"到"定期复盘"</p>
+        <a href="https://tcnn78hhxsok.feishu.cn/wiki/T3pHwvArNi6NHOkYeJzcoeWknHf?from=from_copylink" target="_blank" class="proof-link" data-page-node-id="Yd9YGeWcgQMmuSIrBeEkVg">查看复利复盘 Skill →</a>
+      </div>
+      <div class="proof-card reveal" data-page-node-id="irzKcspuLq4ZmFXik6lsmV">
+        <div class="big-num gray" data-target="0" data-suffix=" 省二" data-page-node-id="C6LyLhsldEaerqNdmMvKQt">0</div>
+        <p class="desc" data-page-node-id="asGmJMC7Ib6mI4Nw8EPJuq">无人机比赛省二等奖<br data-page-node-id="ggg9OnzkvZjAiMu864t0dw">证明我能在技术项目中从 0 学起、跑到省级</p>
+        <p class="note" data-page-node-id="QhPiNbqq2RSSjzQCV79LJx">非 AI 赛道，但同样是从 0 学起、跑到省级</p>
+      </div>
+      <div class="proof-card reveal" data-page-node-id="QIDcKNSc9S2CNEKDTKFbBU">
+        <div class="big-num gray" data-page-node-id="X95YIBL18W3qnlyaWioSRY">绩点前三</div>
+        <p class="desc" data-page-node-id="Wk9BkLjJETP5FHMarknpJA">日语专业，担任班长<br data-page-node-id="SUCY13TN9CmmAKyzp3HuyD">一个靠谱的、能扛事的人</p>
+        <p class="note" data-page-node-id="AXXDcAYUXEO0f5j1wbnQEM">让你了解我是什么样的人</p>
+      </div>
+    </div>
+    <div class="proof-mid-cta reveal" data-page-node-id="YAc0mUm8HjdGG86u6cxZZV">
+      <p data-page-node-id="mQlg42cObRZcpKQdHt7Qun">想让我也帮你跑一个？</p>
+      <button class="cta-btn primary" onclick="openModal('wechat')" data-page-node-id="Fgy1hU4M9qEHzse4dp41yC">来聊聊 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 信任区 ===== -->
+<section id="trust" data-page-node-id="dXIyTY0p9GUNx6RyAd26g2">
+  <div class="max-w" data-page-node-id="opGJAr2R9wjSemFIRi1Bfk">
+    <h2 class="section-title reveal" data-page-node-id="hwkgvbWE0yiwrVQ3l9X7pn">不是一个人的单打独斗</h2>
+    <p class="section-sub reveal" data-page-node-id="iwVuE8JoMX6OYO4Q6MC6eY">我在这些圈子里，你也在这些圈子里，我们就能连接</p>
+
+    <div class="trust-bar reveal" data-page-node-id="SUGLAdGct5xv5BnPK69qoK">
+      <div class="trust-item" data-page-node-id="hRRBGIF2y0sVXN6EY7H0Ga">
+        <div class="trust-num" data-page-node-id="oU5eRuC9gZNrWUj5OZFDKz">30+</div>
+        <div class="trust-label" data-page-node-id="ViHpuwZAaJ5oTbMrbPtizq">人用过我的提示词</div>
+      </div>
+      <div class="trust-item" data-page-node-id="7Ag6JRKKhDjJ75CsUgfQFD">
+        <div class="trust-num" data-page-node-id="nlk6NKLcrWRmtYLdwLPB40">321</div>
+        <div class="trust-label" data-page-node-id="YakrZjnXgTEfSEWx91p5kn">人裂变团队</div>
+      </div>
+      <div class="trust-item" data-page-node-id="QCn5GGSgzM68TFtbc7hzxS">
+        <div class="trust-num" data-page-node-id="BvwiV78U1aZ4MWeVrN5g7b">4</div>
+        <div class="trust-label" data-page-node-id="d1bZMvSQLB4I4gdUfRRAZI">个资源圈层</div>
+      </div>
+      <div class="trust-item" data-page-node-id="07Yun5sklDijAFzsFcmF7Z">
+        <div class="trust-num" data-page-node-id="U8Gw6GVANTwHiraO4FIpOu">5</div>
+        <div class="trust-label" data-page-node-id="O1nEJXFvRgG3gzU7C8s7YB">人建立了复盘系统</div>
+      </div>
+    </div>
+
+    <div class="circle-grid" data-page-node-id="QLdUXYJ8fKXwdOAT9F0AwS">
+      <div class="circle-card reveal" data-page-node-id="usILyAj7VNS1r0bSlAHMd5">
+        <div class="circle-icon" style="background:var(--orange-deep);" data-page-node-id="9XttNrcknqD0ZqjblRxoqX">陶</div>
+        <p class="circle-name" data-page-node-id="GYTz5NdPNSFWPfyux5HkgT">陶金会</p>
+        <p class="circle-desc" data-page-node-id="LQF3BssNfrOfWvwRe2evlv">创业者、大学生、职场人和超级个体的资源圈，可帮你对接相关方向人脉</p>
+      </div>
+      <div class="circle-card reveal" data-page-node-id="GCWGQBltGEyDAVPPNNTRUT">
+        <div class="circle-icon" style="background:var(--mint-deep);" data-page-node-id="IbFsfF0vtUWD5PsCHvNAxO">OPC</div>
+        <p class="circle-name" data-page-node-id="xOtCAMfATNAFtfPPifulD4">破界青年OPC盟友</p>
+        <p class="circle-desc" data-page-node-id="XYTUhc1IteVDPpOvup7mU4">青年成长/个人品牌方向同盟，可链接同频成长者</p>
+      </div>
+      <div class="circle-card reveal" data-page-node-id="fO5lalysnj0meLHQIkbY9B">
+        <div class="circle-icon" style="background:#7B6BC4;" data-page-node-id="QHLyjfOrvAOwucikJyrCtE">生</div>
+        <p class="circle-name" data-page-node-id="f2SdKxJuKnVFgwZC6upjh8">生财有术</p>
+        <p class="circle-desc" data-page-node-id="lBktsQcnEhIE4zVNGVy7vk">商业/副业/流量方向资源圈，可帮你获取实战方法论</p>
+      </div>
+      <div class="circle-card reveal" data-page-node-id="svvObjsXomPlxP8kRXIRe2">
+        <div class="circle-icon" style="background:#BA7517;" data-page-node-id="Oa5f5QlFSbQvYsH9sdEcLq">岛</div>
+        <p class="circle-name" data-page-node-id="KKFN6zjx981hIbVStAcnHq">新岛 AI</p>
+        <p class="circle-desc" data-page-node-id="YHHlrbTuzVHG160Cq2QT6K">AI 工具方向，可帮你对接最新 AI 工具和实践经验</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 服务清单区 ===== -->
+<section id="services" data-page-node-id="axWKTy9fN4ZbHSLkW0NKB9">
+  <div class="deco-blob" style="width:260px;height:260px;background:var(--macaron-yellow);bottom:10%;left:-60px;animation:float-y 10s ease-in-out infinite;" data-page-node-id="9Nx6pdx97ftFWBGc1IDTtk"></div>
+  <div class="max-w" data-page-node-id="36jlJeTR0d9S6jA40DrxS1">
+    <h2 class="section-title reveal" data-page-node-id="mmq7NozNwl6EV60Ce7rQ8V">具体能帮你做什么</h2>
+    <p class="section-sub reveal" data-page-node-id="CCm4j7CoaKZiCAfRhvSVN5">主打 2 项已被验证 / 附加 4 项随时可用</p>
+    <div class="services-grid" data-page-node-id="xFFmrZUrCa4yosXwlhCpiZ">
+      <!-- 主打 -->
+      <div class="service-card main reveal" data-page-node-id="zooKm7DAdNh491gbdogFgH">
+        <span class="svc-badge main" data-page-node-id="acEgVsFZ7ArI9Gk2KVtEG2">主打</span>
+        <h3 class="svc-title" data-page-node-id="Pee7KRop88NJfGorz3mjnT">AI Prompt / Skill / 智能体定制搭建</h3>
+        <p class="svc-desc" data-page-node-id="vcHFHUHGjhtjO5DXM2HHSu">我根据你的具体需求，帮你搭建可直接使用的 Prompt、Skill 或智能体。<b data-page-node-id="FuaaRhEGD8AIlqeGmaqOyy">「个人海报生成提示词」已帮 30+ 人出了成果</b>，同样的方法可以用在你的场景上。你拿到就能用。</p>
+      </div>
+      <div class="service-card main reveal" data-page-node-id="EHeDuE8Xub1RGnEZyzjHm9">
+        <span class="svc-badge main" data-page-node-id="OJASS9XJnDyzJV6qBXdM8p">主打</span>
+        <h3 class="svc-title" data-page-node-id="kiqtVwVDJj0pojkULkCdR2">复利复盘系统搭建</h3>
+        <p class="svc-desc" data-page-node-id="BGTK8rVNIRDZAWhJq22CDa">我用「复利复盘 Skill」帮你搭一套能坚持的复盘系统。<b data-page-node-id="HasGwLOE4QNV6cBgGYeYYP">已帮 5 个人从"偶尔想想"变成"定期复盘"</b>。不是打卡式折磨，是能帮你每天迭代一点的轻量系统。</p>
+      </div>
+      <!-- 附加 -->
+      <div class="service-card reveal" data-page-node-id="n1BIGgQQDJIVLwJOoEYzZr">
+        <span class="svc-badge extra" data-page-node-id="HCZeAT8yuKddM8hNXpiIuI">附加</span>
+        <h3 class="svc-title" data-page-node-id="db5dxvGviD16PEm4kyM1Hp">国外 AI 工具配置</h3>
+        <p class="svc-desc" data-page-node-id="4PfBvDlGdcr4oMtEvyd2to">帮你把 ChatGPT、Claude Code 等国外 AI 工具配置到能直接用的状态。注册、网络、设置、基础使用一整套，省下你自己翻墙折腾半天的时间。</p>
+      </div>
+      <div class="service-card reveal" data-page-node-id="0UQrpmlRd2II006QCEp78X">
+        <span class="svc-badge extra" data-page-node-id="J4VauOUewFo3SqFEzsFdNb">附加</span>
+        <h3 class="svc-title" data-page-node-id="ArvGgAFwY0hf2XbFsJtvLz">PPT 精美制作</h3>
+        <p class="svc-desc" data-page-node-id="ocFEttcI3Mit1BGQica4qT">帮你把 PPT 从"能用"做到"好看且能用"。结合 AI 工具和设计审美，适合需要快速出高质量 PPT 的学生和职场人。</p>
+      </div>
+      <div class="service-card reveal" data-page-node-id="AIw64JfEtRKZ4Zdb3bbOIu">
+        <span class="svc-badge extra" data-page-node-id="ex9c5gTyP24ldU5KMIMlEh">附加</span>
+        <h3 class="svc-title" data-page-node-id="cvH0KlBFVHPQJ4yuzV3IhO">视频剪辑</h3>
+        <p class="svc-desc" data-page-node-id="EsO90lVXPQDJFlDovJBZaq">帮你把素材剪成能发的短视频。从节奏到字幕到封面，适合内容创作者和学生活动。</p>
+      </div>
+      <div class="service-card reveal" data-page-node-id="4Kivpbr2MUHhMV1TxgbmUO">
+        <span class="svc-badge extra" data-page-node-id="0QEaUnGMajehDMtY2XgJpe">附加</span>
+        <h3 class="svc-title" data-page-node-id="40iANva9aJINw7MGgW0sDx">资源链接 + 社群运营 + 活动制作</h3>
+        <p class="svc-desc" data-page-node-id="xrctsvZBRr2CNXi8DYksWY">帮你在不同圈层里对接人脉和工具。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA 区 ===== -->
+<section id="cta" data-page-node-id="esNaXFEL4IvlSEFT8fbDYM">
+  <div class="deco-blob" style="width:320px;height:320px;background:var(--orange-light);top:20%;left:-100px;animation:float-y 7s ease-in-out infinite;" data-page-node-id="JkbAUJFq4BOAgK0tbNu5n6"></div>
+  <div class="deco-blob" style="width:240px;height:240px;background:var(--mint-light);bottom:10%;right:-60px;animation:float-y 8s ease-in-out infinite;animation-delay:1s;" data-page-node-id="LXRIVnayC5CDp92wA5xCuD"></div>
+  <div class="max-w" data-page-node-id="NZsTdw9bH71q6jluWp1MP7">
+    <div class="cta-box reveal" data-page-node-id="VaiccINRUapRr6UtmXv2lp">
+      <h2 data-page-node-id="6bkKFctHnX6X4gkk51NIuy">看到这里，说明你可能需要我帮你做点什么</h2>
+      <p style="font-size:15px;color:var(--warm-gray);" data-page-node-id="z8rxZg9WaPO481Q2nx6hsx">不管你是：</p>
+      <ul class="cta-list" data-page-node-id="m2Z59PVdxzvdizaBARVyWL">
+        <li data-page-node-id="TcmbCnLBCj0uUZvc6cS02v">想试试 AI 但不知道从哪开始</li>
+        <li data-page-node-id="3CAdTzdhwh5U18WHAYA7L0">有内容要做但自己做不来</li>
+        <li data-page-node-id="u8qIB79XbCFJoQqIO5HI4b">想搭一个自己的复盘系统 / 知识库</li>
+        <li data-page-node-id="2uIIVzocwAoRr88K0gptfz">想对接 AI 工具 / 人脉 / 渠道资源</li>
+      </ul>
+      <div class="cta-actions" data-page-node-id="M2Iv8toh2ZDCGTCeOdefZT">
+        <button class="cta-btn primary" onclick="openModal('wechat')" data-page-node-id="DW7dj1I8ICGEefajujZi31">加橙子微信，聊聊你能用上的</button>
+        <button class="cta-btn ghost" onclick="openModal('official')" data-page-node-id="hnXe7yzQC9NF2NsOA6V8sm">关注「橙子opc」公众号</button>
+      </div>
+      <p class="cta-retention" data-page-node-id="CIeGnyS8KtSRWHOGS8H7Fz">
+        觉得现在不需要？先关注着，需要的时候你找得到我 →
+        <a href="https://channels.weixin.qq.com/webapp/gh_8e8e8e8e8e" target="_blank" data-page-node-id="CYi67lHymSgHsUDxiFcuFu">关注视频号：橙子opc</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer data-page-node-id="Hlb41rgG5CztqAW05B2dii">
+  <p data-page-node-id="0xyNy7YI9tWhcf6JPU6aOh">橙子opc  |  用 AI，帮普通人放大 10 倍个人价值</p>
+  <p data-page-node-id="eJeWgBccCiLn52aYMDrCBR">微信：GLC-1029  ·  公众号/视频号：橙子opc</p>
+  <p data-page-node-id="dHIwJHOvVRa2TnGlsSYWAO">© 2026 橙子opc  ·  准大二日语专业  ·  INFJ  ·  #破界青年OPC</p>
+</footer>
+
+<!-- ===== 弹窗 ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)" data-page-node-id="lBxXAc7mU1wetKAbyfMarM">
+  <div class="modal-box" onclick="event.stopPropagation()" data-page-node-id="OeQ2QzHPVdXY1qz2bjzdKm">
+    <button class="modal-close" onclick="closeModal()" data-page-node-id="FBDSvSLMH4Ze6zDuJ3HmW5">✕</button>
+    <div id="modalContent" data-page-node-id="Oz529N5AvX1xCEQ2vlzimA"></div>
+  </div>
+</div>
+
+<script>
+// 弹窗逻辑
+function openModal(type) {
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+  if (type === 'wechat') {
+    content.innerHTML = `
+      <h3>加橙子微信</h3>
+      <p class="modal-sub">聊聊你能用上的</p>
+      <div style="width:200px;height:200px;margin:0 auto 20px;border-radius:16px;overflow:hidden;">
+        <img src="wechat-qr.jpg" alt="橙子微信二维码" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <p class="modal-id">微信号：GLC-1029</p>
+    `;
+  } else if (type === 'official') {
+    content.innerHTML = `
+      <h3>关注「橙子opc」</h3>
+      <p class="modal-sub">看我的日常 AI 实践和内容创作</p>
+      <div style="width:200px;height:200px;margin:0 auto 20px;border-radius:16px;overflow:hidden;">
+        <img src="official-qr.jpg" alt="橙子公众号二维码" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    `;
+  } else if (type === 'video') {
+    content.innerHTML = `
+      <h3>关注视频号「橙子opc」</h3>
+      <p class="modal-sub">先关注着，需要的时候找得到我</p>
+      <div class="qr-placeholder">
+        <div class="qr-icon">🎬</div>
+        <p>二维码占位（放视频号二维码图）</p>
+      </div>
+    `;
+  }
+  overlay.classList.add('show');
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('show');
+    return;
+  }
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// 滚动进入动画
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      // 数字 count-up
+      const numEl = entry.target.querySelector('[data-target]');
+      if (numEl && !numEl.dataset.counted) {
+        numEl.dataset.counted = '1';
+        countUp(numEl);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(function(el) {
+  observer.observe(el);
+});
+
+// 数字动画
+function countUp(el) {
+  var target = parseInt(el.dataset.target);
+  var suffix = el.dataset.suffix || '';
+  if (target === 0) {
+    el.textContent = suffix.trim() || '0';
+    return;
+  }
+  var current = 0;
+  var step = Math.max(1, Math.floor(target / 40));
+  var timer = setInterval(function() {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = current + (suffix || '');
+  }, 30);
+}
+</script>
+</body>
+</html>
